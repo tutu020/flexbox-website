@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mijn flexbox pagina</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+        }
+        
+        /* header */
+        header {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4') center/cover;
+            height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        header h1 {
+            color: white;
+            text-shadow: 3px 3px 6px black;
+            font-size: 3.5rem;
+            text-align: center;
+        }
+        
+        /* main */
+        main { 
+            padding: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .flex-container {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .item {
+            background: white;
+            padding: 25px;
+            flex: 1;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .item h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        /* animatie voor plaatje - NU GROTER */
+        .fade-in-image {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+            margin: 40px auto;
+            display: block;
+            width: 600px; /* groter gemaakt */
+            height: 400px; /* groter gemaakt */
+            border-radius: 10px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+            object-fit: cover; /* zorgt dat plaatje mooi past */
+        }
+
+        .fade-in-image.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        footer a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        
+        /* nieuwe secties */
+        .woonplaats {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin: 30px 0;
+        }
+        
+        .woonplaats h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .top-10 {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin: 30px 0;
+        }
+        
+        .top-10 h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .top-10 ul {
+            list-style-type: none;
+        }
+        
+        .top-10 li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .top-10 li:last-child {
+            border-bottom: none;
+        }
+        
+        /* mobiel */
+        @media (max-width: 768px) {
+            .flex-container { flex-direction: column; }
+            header h1 { font-size: 2.5rem; }
+            .fade-in-image { 
+                width: 90%; /* op mobiel iets kleiner */
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>welkom op mijn pagina</h1>
+    </header>
+    
+    <main>
+        <div class="flex-container">
+            <div class="item">
+                <h2>over mij</h2>
+                <p>ik ben een student die graag leert. ik hou van gamen en lezen in mijn vrije tijd.</p>
+            </div>
+            
+            <div class="item">
+                <h2>mijn favoriete films</h2>
+                <p>• avengers endgame<br>• the amazing spider man 2<br>• spirited away</p>
+            </div>
+            
+            <div class="item">
+                <h2>mijn doelen</h2>
+                <p>• developer worden<br>• betere connecties bereiken<br>• meer projecten maken</p>
+            </div>
+        </div>
+        
+        <!-- Nieuwe woonplaats sectie -->
+        <div class="woonplaats">
+            <h2>Mijn woonplaats</h2>
+            <p>Ik woon in de Jan van Galenstraat in Amsterdam. Dit is een levendige buurt met veel winkels, cafés en restaurants in de buurt. Het is ook dichtbij het centrum, dus ik kan gemakkelijk overal komen.</p>
+        </div>
+        
+        <!-- Nieuwe top 10 games sectie -->
+        <div class="top-10">
+            <h2>Mijn top 10 games</h2>
+            <ul>
+                <li>1. The Legend of Zelda: Breath of the Wild</li>
+                <li>2. Red Dead Redemption 2</li>
+                <li>3. The Witcher 3: Wild Hunt</li>
+                <li>4. Minecraft</li>
+                <li>5. Grand Theft Auto V</li>
+                <li>6. Elden Ring</li>
+                <li>7. God of War (2018)</li>
+                <li>8. Cyberpunk 2077</li>
+                <li>9. Fortnite</li>
+                <li>10. Call of Duty: Warzone</li>
+            </ul>
+        </div>
+
+        <img src="https://media1.tenor.com/m/QNJUntE7nNMAAAAC/war-cat.gif" 
+             alt="war cat gif" 
+             class="fade-in-image"
+             id="animatedImage">
+    </main>
+    
+    <footer>
+        <p>Anouar</p>
+        <a href="mailto:39720@ma-cloud.nl">39720@ma-cloud.nl</a>
+    </footer>
+
+    <script>
+        // kijk wanneer je scrollt
+        window.addEventListener('scroll', function() {
+            const image = document.getElementById('animatedImage');
+            const imagePosition = image.getBoundingClientRect().top;
+            const screenPosition = window.innerHeight / 1.3;
+            
+    
+            if(imagePosition < screenPosition) {
+                image.classList.add('show');
+            }
+        });
+    </script>
+</body>
+</html>
